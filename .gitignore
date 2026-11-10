@@ -1,0 +1,18 @@
+# Ne jamais enregistrer : secrets, données, dépendances, fichiers générés
+.env
+.env.*
+.dev.vars
+*cle_secrete*
+*secret*.txt
+*.db
+*.sqlite
+*.sqlite3
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+.wrangler/
+dist/
+application_sauvegarde_*/
+.venv*/

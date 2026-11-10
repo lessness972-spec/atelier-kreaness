@@ -1,0 +1,1239 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#49CFE9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kreaness">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="icon" href="icone-192.png">
+</head><body><title>Atelier KréaNess</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bonheur+Royale&family=Tangerine:wght@700&family=Jost:wght@400;500;600&display=swap">
+<style>
+/* Charte Dee Kréations, un seul thème clair comme le papier à patron.
+   Mise en page : un établi vertical, du choix du vêtement jusqu'à la fiche de couture. Signature : une bande de madras aux couleurs KréaNess. */
+:root {
+  color-scheme: light;
+  /* palette KréaNess : #ADEBF7 #49CFE9 #2EB1B9 #FBAC64 #FD8013 #1E3A8E.
+     L'orange vif sert aux dessins ; pour du texte, une nuance plus soutenue reste lisible. */
+  --fond: #F2FAFD; --carte: #FFFFFF; --carte2: #E6F7FC; --carte3: #D3F1FA; --trait: #BFE5F1;
+  --encre: #1E3A8E; --encre2: #1E3A8E; --doux: #40598F; --pale: #7E9CC4;
+  --canard: #1E3A8E; --canard-fonce: #152B6B; --canard-teinte: rgba(73,207,233,.2);
+  --ciel: #49CFE9; --ciel-pale: #ADEBF7; --turquoise: #2EB1B9; --peche: #FBAC64; --orange: #FD8013;
+  --or: #FD8013; --or-teinte: rgba(251,172,100,.22); --magenta: #B85500; --lilas: #2EB1B9; --lilas-teinte: rgba(46,177,185,.12);
+  --plat-fond: #D8F2FA;
+  --manuscrit: 'Bonheur Royale', 'Segoe Script', cursive;
+  --titre: 'Jost', 'Segoe UI', system-ui, sans-serif; --script: 'Tangerine', 'Segoe Script', cursive;
+  --texte: 'Jost', 'Segoe UI', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--fond); color: var(--encre); font: 400 15px/1.5 var(--texte); }
+h1, h2, h3, p { margin: 0; }
+button, select, input { font: inherit; color: inherit; }
+.barre { background: var(--carte); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.barre-in { max-width: 1120px; margin: auto; display: flex; flex-wrap: wrap; align-items: end; gap: 6px 28px; padding-block: 12px 8px; }
+.marque { color: var(--canard); font: 400 2.5rem/1 var(--manuscrit); }
+.signature { color: var(--turquoise); font: 700 1.45rem/1 var(--script); padding-bottom: 4px; }
+nav { display: flex; flex-wrap: wrap; gap: 2px; margin-left: auto; }
+nav a { color: var(--encre2); text-decoration: none; padding: 5px 11px; font-weight: 500; font-size: .95rem; }
+nav a[aria-current="page"] { color: var(--canard-fonce); box-shadow: inset 0 -2px var(--canard); }
+nav .compte { background: var(--magenta); color: #fff; font-size: .72rem; padding: 0 6px; margin-left: 4px; border-radius: 8px; }
+/* bande de madras : carreaux croisés, transparences superposées */
+.ruban { height: 26px; border-block: 1px solid var(--trait); background-color: #ADEBF7;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(30,58,142,.7) 0 4px, transparent 4px 14px, rgba(253,128,19,.62) 14px 30px, transparent 30px 36px, rgba(46,177,185,.7) 36px 54px, transparent 54px 60px, rgba(251,172,100,.7) 60px 72px, transparent 72px 84px),
+    repeating-linear-gradient(0deg, rgba(30,58,142,.45) 0 3px, transparent 3px 8px, rgba(253,128,19,.45) 8px 15px, transparent 15px 19px, rgba(73,207,233,.6) 19px 26px); }
+  background-size: 100% 8px, 100% 4px; background-repeat: no-repeat; }
+main { max-width: 1120px; margin: auto; padding-block: 22px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 26px; }
+.titre-m { color: var(--canard); font: 400 2.3rem/1.1 var(--manuscrit); text-wrap: balance; }
+.intro { color: var(--doux); max-width: 66ch; }
+h3 { font: 700 1.9rem/1.05 var(--script); }
+.carte { background: var(--carte); border: 1px solid var(--trait); padding: 16px; min-width: 0; }
+.grille3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.colonne { display: grid; gap: 10px; align-content: start; }
+label.champ { display: grid; gap: 3px; font-size: .84rem; color: var(--doux); font-weight: 500; }
+select, input[type=text], input[type=number] { background: var(--carte); border: 1px solid var(--trait); padding: 7px 9px; width: 100%; min-width: 0; color: var(--encre); font-size: .95rem; }
+:focus-visible { outline: 2px solid var(--canard); outline-offset: 1px; }
+.btn { background: var(--canard); color: #fff; border: 0; padding: 9px 15px; font-weight: 500; cursor: pointer; }
+.btn:hover { background: var(--canard-fonce); }
+.btn[disabled] { background: var(--carte3); color: var(--pale); cursor: not-allowed; }
+.btn.sec { background: var(--carte); color: var(--canard-fonce); box-shadow: inset 0 0 0 1px var(--canard); }
+.btn.sec:hover { background: var(--canard-teinte); }
+.btn.petit { padding: 5px 10px; font-size: .88rem; }
+.btn.danger { background: var(--carte); color: var(--magenta); box-shadow: inset 0 0 0 1px var(--magenta); }
+.rangee { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.espace { justify-content: space-between; }
+.note { color: var(--doux); font-size: .87rem; }
+/* encadrés de photo : le tissu a un viseur, avec ses coins de cadrage */
+.cadre { position: relative; aspect-ratio: 4 / 3; max-width: 100%; background: var(--carte2); display: grid; place-items: center; text-align: center; padding: 14px; color: var(--doux); font-size: .88rem; overflow: hidden; border: 1px dashed var(--pale); }
+.cadre.survol { background: var(--canard-teinte); }
+.cadre img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cadre.viseur { border: 0; background: var(--carte3); }
+.cadre.viseur i { position: absolute; width: 26px; height: 26px; border: 3px solid var(--canard); z-index: 2; }
+.cadre.viseur i:nth-of-type(1) { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
+.cadre.viseur i:nth-of-type(2) { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
+.cadre.viseur i:nth-of-type(3) { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
+.cadre.viseur i:nth-of-type(4) { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+.cadre span { position: relative; z-index: 1; max-width: 26ch; }
+.fichier { position: relative; overflow: hidden; display: inline-block; }
+.fichier input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; width: 100%; }
+.fichier:focus-within { outline: 2px solid var(--canard); outline-offset: 1px; }
+.nuancier { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.nuancier b { width: 24px; height: 24px; border: 1px solid var(--trait); display: inline-block; }
+.bandeau { background: var(--canard-teinte); padding: 12px 14px; display: grid; gap: 6px; }
+.bandeau.or { background: var(--or-teinte); }
+.alerte { display: grid; gap: 4px; background: var(--or-teinte); padding: 10px 14px; color: #7A3B00; font-size: .92rem; }
+.alerte p::before { content: "! "; font-weight: 600; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 5px; align-content: start; }
+legend { padding: 0; font-size: .84rem; color: var(--doux); font-weight: 500; }
+.puces { display: flex; flex-wrap: wrap; gap: 5px; align-items: flex-start; align-content: flex-start; }
+.puce { background: var(--carte); border: 1px solid var(--trait); padding: 4px 11px; cursor: pointer; font-size: .92rem; }
+.puce:hover { border-color: var(--canard); }
+.puce[aria-pressed="true"] { background: var(--canard); border-color: var(--canard); color: #fff; }
+.choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 22px; }
+.methodes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.methode { background: var(--carte); border: 1px solid var(--trait); padding: 14px; text-align: left; cursor: pointer; display: grid; gap: 8px; align-content: start; }
+.methode:hover { border-color: var(--canard); }
+.methode[aria-pressed="true"] { border-color: var(--canard); box-shadow: inset 0 0 0 2px var(--canard); }
+.methode h3 { font-size: 1.7rem; }
+.niveau { display: inline-flex; gap: 3px; align-items: center; font-size: .82rem; color: var(--doux); }
+.niveau s { width: 9px; height: 9px; background: var(--carte3); display: inline-block; text-decoration: none; }
+.niveau s.on { background: var(--magenta); }
+.chiffres { display: flex; flex-wrap: wrap; gap: 3px 16px; font-variant-numeric: tabular-nums; font-size: .93rem; color: var(--encre2); }
+.chiffres b { font-weight: 600; }
+.vues { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.vues figure { margin: 0; display: grid; gap: 2px; justify-items: center; }
+.vues figcaption { color: var(--doux); font-size: .82rem; }
+.plat { width: 100%; height: 300px; }
+.plat-l { stroke: #1E3A8E; stroke-width: .13; }
+.plat-p { stroke: #1E3A8E; stroke-width: .13; stroke-dasharray: .5 .35; }
+.plat-zip { stroke: #FD8013; stroke-width: .28; }
+.apercu { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px; }
+.onglets { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--trait); }
+.onglet { background: none; border: 0; padding: 8px 14px; cursor: pointer; color: var(--encre2); font-weight: 500; }
+.onglet[aria-selected="true"] { color: var(--canard-fonce); box-shadow: inset 0 -2px var(--canard); }
+.panneau { padding-top: 16px; display: grid; gap: 14px; }
+.scroll { overflow-x: auto; background: #fff; border: 1px solid var(--trait); }
+.patron { display: block; width: 100%; height: auto; min-width: 560px; }
+.scroll.grand .patron { min-width: 1500px; }
+.patron .g5 { stroke: #E6F7FC; stroke-width: .04; }
+.patron .g10 { stroke: #BFE5F1; stroke-width: .06; }
+.patron .coupe { fill: rgba(106,96,188,.06); stroke: #1E3A8E; stroke-width: .13; stroke-linejoin: round; }
+.patron .coupe.dbl { fill: rgba(169,105,10,.07); }
+.patron .couture { fill: none; stroke: #40598F; stroke-width: .07; stroke-dasharray: .5 .3; }
+.patron .pince { fill: none; stroke: #FD8013; stroke-width: .1; }
+.patron .cran { fill: #1E3A8E; }
+.patron .fil { fill: none; stroke: #2EB1B9; stroke-width: .12; }
+.patron .pli { fill: none; stroke: #1E3A8E; stroke-width: .12; }
+.patron .num { fill: #1E3A8E; }
+.patron .numt { fill: #fff; font: 600 1.25px 'Jost', sans-serif; }
+.patron .nom { fill: #1E3A8E; font: 600 1.5px 'Jost', 'Segoe UI', sans-serif; }
+.patron .petit { fill: #40598F; font: 400 .95px 'Jost', sans-serif; }
+.legende-points { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.legende-points li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; }
+.pastille { width: 24px; height: 24px; background: var(--canard); color: #fff; display: grid; place-items: center; font-size: .82rem; font-weight: 600; border-radius: 50%; }
+.legende-points b { font-weight: 600; }
+.reglage { color: var(--canard-fonce); }
+.etapes { margin: 0; padding: 0; list-style: none; display: grid; gap: 1px; background: var(--trait); border: 1px solid var(--trait); counter-reset: e; }
+.etapes li { background: var(--carte); padding: 10px 12px; display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; counter-increment: e; }
+.etapes li::before { content: counter(e); font: 600 1rem/1.4 var(--titre); color: var(--magenta); }
+.etapes .min { color: var(--doux); font-variant-numeric: tabular-nums; font-size: .88rem; white-space: nowrap; }
+.etapes small { color: var(--doux); display: block; font-size: .86rem; }
+.liste { display: grid; gap: 1px; background: var(--trait); border: 1px solid var(--trait); }
+.liste label, .liste .ligne { background: var(--carte); padding: 9px 12px; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; cursor: pointer; }
+.liste .qte { font-variant-numeric: tabular-nums; font-weight: 500; white-space: nowrap; }
+.liste small { color: var(--doux); display: block; font-size: .84rem; }
+.liste input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--canard); }
+.liste .pris { text-decoration: line-through; color: var(--pale); }
+.cat { font: 600 .98rem var(--titre); color: var(--encre2); margin-top: 6px; }
+.plan { width: 100%; max-height: 640px; display: block; }
+.plan .tissu { fill: #E6F7FC; stroke: #7E9CC4; stroke-width: .3; }
+.plan .plis { stroke: #1E3A8E; stroke-width: .6; stroke-dasharray: 2 1.2; fill: none; }
+.plan .coupe-plan { fill: #fff; stroke: #1E3A8E; stroke-width: .28; }
+.plan .plan-nom { fill: #1E3A8E; font: 500 2.6px 'Jost', sans-serif; }
+.plan .plan-t { fill: #40598F; font: 400 2.5px 'Jost', sans-serif; }
+table.laizes { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.laizes td, table.laizes th { padding: 4px 16px 4px 0; text-align: left; border-bottom: 1px solid var(--trait); font-weight: 400; font-size: .92rem; }
+table.laizes th { color: var(--doux); }
+.deux { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 20px; align-items: start; }
+.mesures { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 14px; }
+.mesures small { font-weight: 400; color: var(--pale); font-size: .78rem; line-height: 1.25; }
+.profils { display: grid; gap: 6px; }
+.profil-btn { background: var(--carte); border: 1px solid var(--trait); padding: 9px 12px; text-align: left; cursor: pointer; }
+.profil-btn[aria-pressed="true"] { border-color: var(--canard); box-shadow: inset 0 0 0 1px var(--canard); }
+.cartes-projets { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.projet { background: var(--carte); border: 1px solid var(--trait); padding: 12px; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+.projet .vign { width: 64px; height: 64px; background: var(--carte3); object-fit: cover; display: block; }
+.vide { background: var(--carte); border: 1px dashed var(--pale); padding: 26px; text-align: center; color: var(--doux); display: grid; gap: 10px; justify-items: center; }
+.toast { position: fixed; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); background: var(--encre); color: #fff; padding: 9px 16px; font-size: .93rem; z-index: 20; max-width: calc(100vw - 32px); }
+footer { color: var(--doux); font: 700 1.3rem var(--script); text-align: center; padding-bottom: 24px; }
+@media (max-width: 820px) {
+  .grille3, .apercu, .deux { grid-template-columns: minmax(0, 1fr); }
+  nav { margin-left: 0; }
+  .marque { font-size: 2.1rem; }
+  .plat { height: 240px; }
+}
+/* Panneau de prise de mesure : il glisse depuis la gauche quand on entre dans un champ de mesure. */
+.guide { position: fixed; z-index: 15; left: 0; top: 0; bottom: 0; width: min(330px, 86vw); background: var(--carte); border-right: 1px solid var(--trait);
+  box-shadow: 6px 0 28px rgba(6,1,48,.14); padding: 16px 18px calc(16px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-rows: auto auto 1fr auto; gap: 10px;
+  transform: translateX(-104%); visibility: hidden; overflow-y: auto; }
+.guide.ouvert { transform: none; visibility: visible; }
+.guide .entete { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+.guide .entete h3 { font-size: 1.8rem; }
+.guide .cat { margin: 0; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--magenta); }
+.guide .fermer { border: 0; background: var(--carte2); color: var(--encre2); width: 34px; height: 34px; font-size: 1.2rem; cursor: pointer; flex: none; }
+.guide .fermer:focus-visible { outline: 2px solid var(--canard); outline-offset: 2px; }
+.guide figure { margin: 0; background: var(--fond); border: 1px solid var(--trait); display: grid; place-items: center; padding: 8px; min-height: 0; }
+.guide figure svg { width: 100%; max-height: 52vh; height: auto; }
+.guide figcaption { font-size: .8rem; color: var(--doux); }
+.guide .valeur { font-size: .93rem; }
+.guide .valeur b { color: var(--canard-fonce); font-size: 1.08rem; }
+@media (max-width: 700px) {
+  /* sur téléphone, un bandeau en haut : le champ reste visible en dessous */
+  .guide { bottom: auto; width: 100vw; max-height: 46vh; grid-template-columns: 42% 1fr; grid-template-rows: auto 1fr; border-right: 0; border-bottom: 1px solid var(--trait); padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+  .guide .entete { grid-column: 1 / -1; }
+  .guide figure { grid-row: 2 / span 3; }
+  .guide figure svg { max-height: 30vh; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide { transition: transform .32s cubic-bezier(.2,.8,.2,1), visibility 0s linear .32s; }
+  .guide.ouvert { transition: transform .32s cubic-bezier(.2,.8,.2,1); }
+  .guide figure svg { animation: apparait .28s ease-out; }
+  @keyframes apparait { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: no-preference) { .btn, .puce, .methode { transition: background-color .12s, border-color .12s; } }
+</style>
+
+<header class="barre">
+  <div class="barre-in">
+    <div>
+      <h1 class="marque"><img src="data:image/png;base64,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" alt="" width="56" height="56" style="vertical-align:middle;margin-right:10px;border-radius:12px">Atelier KréaNess</h1>
+      <p class="signature">Mode afro-caribéenne, madras et wax</p>
+    </div>
+    <nav id="nav" aria-label="Rubriques"></nav>
+  </div>
+</header>
+<div class="ruban" aria-hidden="true"></div>
+<main id="app"></main>
+<footer>Un outil Dee Kréations</footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<aside id="guide" class="guide" aria-label="Comment prendre la mesure" aria-hidden="true"></aside>
+
+<script src="jspdf.umd.min.js"></script>
+<script src="engine.js"></script>
+<script>
+const C = window.Couture;
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const virgule = v => String(v).replace('.', ',');
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const EXEMPLE = { id: 'exemple', nom: 'Exemple, taille 40', exemple: true, mesures: C.mesuresTaille(40) };
+
+/* ---------- état ---------- */
+const S = {
+  vue: 'atelier',
+  profils: [], mercerie: [], projets: [],
+  reglages: { rythme: 'normal' },
+  profilId: 'exemple',
+  config: { ...C.defaultConfig('jupe') },
+  photoVetement: null, photoTissu: null,
+  tissu: { type: 'tisse', matiere: 'coton', poids: 'moyen', motif: 'uni', couleurNom: '', couleurs: [], transparent: false, texture: null, vignette: null, vignetteModele: null },
+  analyse: null, enCours: null, onglet: 'patron', vueGrand: false, pieceSeule: '',
+  coches: {}, edition: null, confirmer: null, projetId: null, nomProjet: '', chargement: true, erreurStock: false,
+};
+let build = null;
+
+/* ---------- capacités de la page ---------- */
+const caps = { db: null, uid: null, sample: null, downloads: null, images: false, local: !window.claude };
+const useCap = async n => { try { return window.claude ? await window.claude.use(n) : null; } catch { return null; } };
+
+const local = {
+  lire(k) { try { return JSON.parse(localStorage.getItem('couture-' + k)); } catch { return null; } },
+  ecrire(k, v) { try { localStorage.setItem('couture-' + k, JSON.stringify(v)); } catch { /* stockage indisponible */ } },
+};
+const docRef = k => caps.db.collection('data/users/' + caps.uid).doc(k);
+const enAttente = {}, enCoursEcr = {};
+function sauver(k) {
+  const valeur = k === 'reglages' ? S.reglages : { items: S[k] };
+  if (!caps.db || !caps.uid) { local.ecrire(k, valeur); return; }
+  enAttente[k] = valeur;
+  if (enCoursEcr[k]) return;
+  enCoursEcr[k] = true;
+  (async () => {
+    while (enAttente[k]) {
+      const v = enAttente[k]; enAttente[k] = null;
+      try { await docRef(k).set(v); }
+      catch (e) {
+        toast(e.code === 'quota_exceeded' ? 'Espace plein : supprimez d’anciens projets, puis réessayez.' : 'Cette modification n’a pas pu être enregistrée. Réessayez dans un instant.');
+      }
+    }
+    enCoursEcr[k] = false;
+  })();
+}
+async function charger() {
+  const appliquer = (k, d) => {
+    if (!d) return;
+    if (k === 'reglages') S.reglages = { ...S.reglages, ...d };
+    else if (Array.isArray(d.items)) S[k] = d.items;
+  };
+  const cles = ['profils', 'mercerie', 'projets', 'reglages'];
+  if (caps.db && caps.uid) {
+    const delai = setTimeout(() => { S.chargement = false; S.erreurStock = true; rendre(); }, 10000);
+    try {
+      const snaps = await Promise.all(cles.map(k => docRef(k).get()));
+      snaps.forEach((s, i) => { if (s.exists) appliquer(cles[i], s.data()); });
+      S.erreurStock = false;
+    } catch { S.erreurStock = true; }
+    clearTimeout(delai);
+  } else cles.forEach(k => appliquer(k, local.lire(k)));
+  S.chargement = false;
+  if (S.profils.length && S.profilId === 'exemple') S.profilId = S.profils[0].id;
+  rendre();
+}
+
+/* ---------- outils ---------- */
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3600);
+}
+const profil = () => S.profils.find(p => p.id === S.profilId) || EXEMPLE;
+const tousProfils = () => S.profils.length ? S.profils : [EXEMPLE];
+function calcul() {
+  try {
+    build = C.construire({ ...S.config, rythme: S.reglages.rythme }, numeriser(profil().mesures), S.tissu);
+    /* une mesure aberrante donne une géométrie impossible : on n'affiche pas un faux patron */
+    if (!build.pieces.every(p => C.cutline(p).every(q => isFinite(q[0]) && isFinite(q[1])))) build = null;
+    return build;
+  } catch (e) { console.error(e); build = null; return null; }
+}
+const numeriser = m => { const o = {}; C.MESURES.forEach(d => o[d.k] = +m[d.k]); return o; };
+function resumeMethode(id) {
+  return C.construire({ ...S.config, methode: id, rythme: S.reglages.rythme }, numeriser(profil().mesures), S.tissu);
+}
+
+/* ---------- traitement des photos, sur l'appareil ---------- */
+function chargerImage(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => res({ img, url }); img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('image')); }; img.src = url;
+  });
+}
+function recadre(img, tailleMax, carre, qualite = .78) {
+  const w = img.naturalWidth, h = img.naturalHeight;
+  const cote = Math.min(w, h);
+  const cv = document.createElement('canvas');
+  if (carre) {
+    cv.width = cv.height = tailleMax;
+    cv.getContext('2d').drawImage(img, (w - cote) / 2, (h - cote) / 2, cote, cote, 0, 0, tailleMax, tailleMax);
+  } else {
+    const k = Math.min(1, tailleMax / Math.max(w, h));
+    cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+  }
+  return cv.toDataURL('image/jpeg', qualite);
+}
+function nomCouleur([r, g, b]) {
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 510, d = max - min;
+  const s = d === 0 ? 0 : d / (255 - Math.abs(max + min - 255));
+  if (s < .13) return l > .88 ? 'blanc' : l > .68 ? 'gris clair' : l > .3 ? 'gris' : l > .14 ? 'gris anthracite' : 'noir';
+  let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h = (h * 60 + 360) % 360;
+  const base = h < 15 || h >= 345 ? 'rouge' : h < 40 ? (l < .4 ? 'marron' : 'orange') : h < 62 ? (l < .4 ? 'marron clair' : s < .4 ? 'beige' : 'jaune') : h < 165 ? 'vert' : h < 200 ? 'bleu canard' : h < 255 ? 'bleu' : h < 290 ? 'violet' : 'rose';
+  return base + (l > .78 ? ' clair' : l < .24 && base !== 'marron' ? ' foncé' : '');
+}
+function lireTissu(img) {
+  const n = 72, cv = document.createElement('canvas'); cv.width = cv.height = n;
+  const c = cv.getContext('2d', { willReadFrequently: true });
+  const w = img.naturalWidth, h = img.naturalHeight, cote = Math.min(w, h) * .8;
+  c.drawImage(img, (w - cote) / 2, (h - cote) / 2, cote, cote, 0, 0, n, n);
+  const d = c.getImageData(0, 0, n, n).data, px = [];
+  for (let i = 0; i < d.length; i += 4) px.push([d[i], d[i + 1], d[i + 2]]);
+  /* trois couleurs dominantes par regroupement */
+  let cent = [px[0], px[Math.floor(px.length / 2)], px[px.length - 1]].map(p => [...p]), compte = [];
+  for (let it = 0; it < 10; it++) {
+    const som = cent.map(() => [0, 0, 0, 0]);
+    px.forEach(p => {
+      let best = 0, bd = Infinity;
+      cent.forEach((q, k) => { const v = (p[0]-q[0])**2 + (p[1]-q[1])**2 + (p[2]-q[2])**2; if (v < bd) { bd = v; best = k; } });
+      const s = som[best]; s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; s[3]++;
+    });
+    cent = som.map((s, k) => s[3] ? [s[0]/s[3], s[1]/s[3], s[2]/s[3]] : cent[k]);
+    compte = som.map(s => s[3]);
+  }
+  const ordre = cent.map((v, k) => ({ v, part: compte[k] / px.length })).sort((a, b) => b.part - a.part);
+  const dist = (a, b) => Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]);
+  /* écarts de teinte hors dégradé de lumière : un second groupe bien distinct signale un motif */
+  const motif = ordre.slice(1).some(o => o.part > .1 && dist(o.v, ordre[0].v) > 55);
+  const hex = v => '#' + v.map(x => Math.round(x).toString(16).padStart(2, '0')).join('');
+  return { couleurs: ordre.filter(o => o.part > .06).map(o => hex(o.v)), couleurNom: nomCouleur(ordre[0].v), motif: motif ? 'motif' : 'uni' };
+}
+async function prendrePhoto(file, cible) {
+  if (!file) return;
+  if (!/^image\//.test(file.type)) { toast('Ce fichier n’est pas une image. Choisissez une photo JPEG ou PNG.'); return; }
+  try {
+    const { img, url } = await chargerImage(file);
+    if (cible === 'tissu') {
+      S.photoTissu = { file, url };
+      const l = lireTissu(img);
+      S.tissu = { ...S.tissu, ...l, texture: recadre(img, 320, true, .72), vignette: recadre(img, 96, true, .6) };
+    } else {
+      S.photoVetement = { file, url };
+      S.tissu.vignetteModele = recadre(img, 96, true, .6);
+    }
+    S.analyse = null;
+    rendre();
+  } catch { toast('Cette image n’a pas pu être lue. Essayez une autre photo.'); }
+}
+
+/* ---------- analyse par Claude ---------- */
+const ERREURS = {
+  not_granted: 'L’analyse n’a pas été autorisée. Vous pouvez choisir le modèle à la main ci-dessous.',
+  rate_limited: 'Limite d’utilisation de Claude atteinte pour le moment. Réessayez plus tard, ou choisissez le modèle à la main.',
+  session_expired: 'Votre session Claude a expiré : reconnectez-vous puis relancez l’analyse.',
+  image_rejected: 'Cette photo n’est pas acceptée. Essayez une image JPEG ou PNG de moins de 20 Mo.',
+  refused: 'Claude n’a pas pu analyser ces photos. Essayez une autre image, ou choisissez le modèle à la main.',
+  invalid_json: 'La réponse n’a pas pu être lue. Relancez l’analyse.',
+};
+const idsMethodes = () => Object.entries(C.INFO).map(([fam, l]) => `${fam} : ${Object.entries(l).map(([id, i]) => `"${id}" (${i.principe})`).join(' ou ')}`).join(' ; ').replace(/^/, 'choisis pour la famille retenue, selon ce que montre la photo, parmi : ');
+function promptAnalyse(aVet, aTis) {
+  const images = [aVet && 'la photo du vêtement à reproduire', aTis && 'la photo du tissu'].filter(Boolean).join(' puis ');
+  return `Tu aides une couturière. Images fournies, dans l'ordre : ${images}.
+Réponds uniquement par un objet JSON, en français, de cette forme exacte :
+{
+ "vetement": ${aVet ? `{
+   "famille": "jupe" | "haut" | "teeshirt" | "robe" | "boubou" | "pantalon" | "autre",
+   "style": jupe et robe : "droite"|"trapeze"|"froncee"|"patineuse"|"cercle" ; pantalon : "droit"|"large"|"fusele" ; sinon null,
+   "encolure": "ronde"|"v"|"bateau" ou null,
+   "manche": jupe et pantalon : null ; robe, haut et teeshirt : "sans"|"courte"|"longue" ; boubou : "coude"|"avantbras"|"poignet", jusqu'où descend le bord de la cape sur le bras,
+   "longueur": la longueur au MILIEU DEVANT. jupe, robe et boubou : "mini"|"genou"|"midi"|"maxi" ; haut et teeshirt : "courte"|"hanche"|"tunique" ; pantalon : "pleine"|"cheville"|"short",
+   "longueur_dos": jupe, robe et boubou : la longueur au MILIEU DOS, avec la même liste, différente de "longueur" si le bas est asymétrique ; sinon null,
+   "pans": jupe, robe et boubou : le nombre de pans de tissu autour du corps, entier ; ne compte que ce qui se déduit de la photo, en doublant ce qui est caché ; pour un boubou d'un seul tenant, 1 ; null si tu ne peux pas le dire,
+   "methode": ${idsMethodes()},
+   "raison_methode": "une phrase : pourquoi cette façon de faire convient à ce modèle",
+   "description": "une phrase qui décrit le vêtement",
+   "ecarts": ["chaque détail visible que le patron ne reproduit pas : poches, volants, col, boutonnage, plis, découpes, smocks, capuche... N'y mets PAS ce que les champs ci-dessus décrivent déjà : le bas asymétrique, le nombre de pans, l'encolure, et pour un boubou les manches intégrées, les 2 fentes et la ceinture à nouer."]
+ }` : 'null'},
+ "tissu": ${aTis ? `{
+   "type": "tisse" ou "maille",
+   "matiere": "coton"|"wax"|"madras"|"lin"|"laine"|"viscose"|"soie"|"polyester"|"jean"|"jersey"|"autre",
+   "poids": "leger"|"moyen"|"lourd",
+   "motif": "uni" ou "motif",
+   "transparent": true ou false,
+   "certitude": "une phrase : ce qui est visible et ce qui reste à vérifier au toucher (extensibilité, composition)",
+   "conseil": "un conseil de couture concret pour ce tissu"
+ }` : 'null'}
+}
+Pour le tissu, choisis "wax" pour un coton imprimé à la cire aux grands motifs, et "madras" pour un coton à carreaux colorés de type madras.
+Choisis "teeshirt" pour un haut en maille extensible, et "haut" pour un haut en tissu non extensible.
+Choisis "boubou" pour tout vêtement coupé d'un seul tenant avec les manches, sans couture de taille ni manche montée : boubou, cape, poncho, caftan, kimono ample. Choisis "robe" seulement s'il y a un corsage ajusté et un bas assemblés à la taille. Un bas asymétrique ne fait jamais du vêtement un "autre".
+Si le vêtement n'entre vraiment dans aucune de ces familles (veste, manteau, combinaison...), mets "autre" et prends pour le reste la forme de base la plus proche ; dis-le dans "ecarts".
+Ne décris pas les personnes présentes sur les photos, seulement le vêtement et le tissu.`;
+}
+const dans = (v, l) => l.includes(v) ? v : null;
+const sansAccent = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const familleDans = texte => {
+  const t = sansAccent(texte);
+  if (/boubou|cape|poncho|caftan|kaftan|kimono/.test(t)) return 'boubou';
+  if (/robe/.test(t)) return 'robe';
+  if (/jupe/.test(t)) return 'jupe';
+  if (/tee.?shirt|debardeur/.test(t)) return 'teeshirt';
+  if (/pantalon|short/.test(t)) return 'pantalon';
+  if (/blouse|chemise|top\b|haut\b/.test(t)) return 'haut';
+  return null;
+};
+/* le mot exact d'abord, puis une formulation voisine, puis la description : jamais une jupe par défaut pour une robe */
+function familleLue(v) {
+  const brut = sansAccent(v.famille).trim();
+  if (C.FAMILLES[brut]) return { fam: brut, autre: false };
+  const lue = familleDans(brut);
+  if (lue) return { fam: lue, autre: false };
+  const decrite = familleDans(v.description);
+  return { fam: decrite || (v.manche ? 'haut' : 'jupe'), autre: true };
+}
+const panLePlusProche = (n, liste) => liste.reduce((a, b) => Math.abs(b - n) < Math.abs(a - n) ? b : a);
+function appliquerAnalyse(r) {
+  const res = { description: '', ecarts: [], tissu: null, autre: false, pans: null, conseil: null };
+  const v = r && r.vetement;
+  if (v && typeof v === 'object') {
+    const { fam, autre } = familleLue(v);
+    res.autre = autre;
+    const F = C.FAMILLES[fam], cfg = C.defaultConfig(fam);
+    if (F.styles && dans(v.style, Object.keys(F.styles))) cfg.style = v.style;
+    if (F.encolures && dans(v.encolure, Object.keys(F.encolures))) cfg.encolure = v.encolure;
+    if (F.manches && dans(v.manche, Object.keys(F.manches))) cfg.manche = v.manche;
+    if (F.longueurs && dans(v.longueur, Object.keys(F.longueurs))) cfg.longueur = v.longueur;
+    if (F.pans) cfg.longueurDos = dans(v.longueur_dos, Object.keys(F.longueurs)) || cfg.longueur;
+    if (F.pans && Number.isFinite(+v.pans) && +v.pans > 0 && v.pans !== null) {
+      cfg.pans = panLePlusProche(Math.round(+v.pans), F.listePans);
+      res.pans = cfg.pans;
+    }
+    cfg.laize = S.config.laize;
+    const ids = C.methodes(fam, cfg);
+    if (dans(v.methode, ids)) {
+      cfg.methode = v.methode;
+      res.conseil = { id: v.methode, raison: String(v.raison_methode || '') };
+    }
+    S.config = cfg;
+    S.pieceSeule = '';
+    if (!S.photoTissu) S.tissu.type = fam === 'teeshirt' ? 'maille' : 'tisse';
+    res.description = String(v.description || '');
+    res.ecarts = Array.isArray(v.ecarts) ? v.ecarts.map(String).slice(0, 8) : [];
+  }
+  const t = r && r.tissu;
+  if (t && typeof t === 'object') {
+    const u = {};
+    if (dans(t.type, ['tisse', 'maille'])) u.type = t.type;
+    if (dans(t.matiere, Object.keys(C.NOMS_MATIERE))) u.matiere = t.matiere;
+    if (dans(t.poids, ['leger', 'moyen', 'lourd'])) u.poids = t.poids;
+    if (dans(t.motif, ['uni', 'motif'])) u.motif = t.motif;
+    u.transparent = t.transparent === true;
+    S.tissu = { ...S.tissu, ...u };
+    res.tissu = { certitude: String(t.certitude || ''), conseil: String(t.conseil || '') };
+  }
+  S.analyse = res;
+}
+async function lancerAnalyse() {
+  const aVet = S.photoVetement, aTis = S.photoTissu;
+  if (!caps.sample || (!aVet && !aTis)) return;
+  const ctl = new AbortController();
+  S.enCours = ctl; rendre();
+  try {
+    const images = [aVet && aVet.file, aTis && aTis.file].filter(Boolean);
+    const r = await caps.sample.json(promptAnalyse(!!aVet, !!aTis), { images, signal: ctl.signal });
+    appliquerAnalyse(r);
+    toast('Analyse terminée. Vérifiez les choix ci-dessous.');
+  } catch (e) {
+    if (e && e.code === 'not_granted') caps.refus = true;
+    if (!e || e.code !== 'cancelled') toast(ERREURS[e && e.code] || 'L’analyse a échoué. Relancez-la, ou choisissez le modèle à la main.');
+  }
+  S.enCours = null; rendre();
+}
+
+/* ---------- vues ---------- */
+const lignePuces = (legend, valeurs, cle) => `
+  <fieldset><legend>${esc(legend)}</legend><div class="puces">
+    ${Object.entries(valeurs).map(([k, n]) => `<button type="button" class="puce" data-act="cfg" data-cle="${cle}" data-val="${k}" aria-pressed="${String(S.config[cle]) === k}">${esc(n)}</button>`).join('')}
+  </div></fieldset>`;
+const niveau = n => `<span class="niveau" aria-label="Niveau ${n} sur 3">${[1,2,3].map(i => `<s class="${i <= n ? 'on' : ''}"></s>`).join('')}&nbsp;${['', 'Débutant', 'Intermédiaire', 'Confirmé'][n]}</span>`;
+
+function vueAtelier() {
+  const bl = calcul();
+  const P = profil();
+  const F = C.FAMILLES[S.config.famille];
+  const pbMes = C.verifierMesures(numeriser(P.mesures));
+  const analyseDispo = caps.sample && !caps.refus;
+  return `
+  <div class="colonne">
+    <h2 class="titre-m">Quel vêtement allons-nous coudre ?</h2>
+    <p class="intro">${caps.local ? 'Gardez sous les yeux la photo du modèle et scannez votre tissu, puis choisissez la forme ci-dessous : le patron est calculé au millimètre avec les mesures de la personne choisie.' : 'Donnez une photo du modèle et une photo du tissu. Claude reconnaît la forme et la matière, puis le patron est calculé au millimètre avec les mesures de la personne choisie.'}</p>
+  </div>
+  <section class="grille3" aria-label="Point de départ">
+    <div class="carte colonne">
+      <h3>Pour qui</h3>
+      <label class="champ">Profil de mesures
+        <select id="choixProfil">${tousProfils().map(p => `<option value="${esc(p.id)}" ${p.id === P.id ? 'selected' : ''}>${esc(p.nom)}</option>`).join('')}</select>
+      </label>
+      ${P.exemple ? '<p class="note">Ce sont des mesures d’exemple. Créez un profil pour obtenir un patron à vos mesures.</p>' : `<p class="note">${C.MESURES.length} mesures enregistrées : poitrine ${P.mesures.buste}, taille ${P.mesures.taille}, hanches ${P.mesures.hanches} cm.</p>`}
+      <div class="rangee"><a class="btn sec petit" href="#profils" style="text-decoration:none">${P.exemple ? 'Créer un profil' : 'Gérer les profils'}</a></div>
+      <label class="champ">Votre rythme de couture
+        <select id="rythme">
+          <option value="calme" ${S.reglages.rythme === 'calme' ? 'selected' : ''}>Je prends mon temps</option>
+          <option value="normal" ${S.reglages.rythme === 'normal' ? 'selected' : ''}>Rythme habituel</option>
+          <option value="rapide" ${S.reglages.rythme === 'rapide' ? 'selected' : ''}>Je couds vite</option>
+        </select>
+      </label>
+    </div>
+    <div class="carte colonne">
+      <h3>Le modèle</h3>
+      <div class="cadre" data-drop="vetement">
+        ${S.photoVetement ? `<img src="${S.photoVetement.url}" alt="Photo du vêtement">` : '<span>Déposez ici la photo du vêtement à reproduire</span>'}
+      </div>
+      <div class="rangee">
+        <label class="btn sec petit fichier">Choisir une image<input id="fVet" type="file" accept="image/*" aria-label="Choisir une image du vêtement"></label>
+        <label class="btn sec petit fichier">Photographier<input id="cVet" type="file" accept="image/*" capture="environment" aria-label="Photographier le vêtement"></label>
+      </div>
+    </div>
+    <div class="carte colonne">
+      <h3>Le tissu</h3>
+      <div class="cadre viseur" data-drop="tissu">
+        <i></i><i></i><i></i><i></i>
+        ${S.photoTissu ? `<img src="${S.photoTissu.url}" alt="Photo du tissu">` : '<span>Cadrez le tissu à plat, en pleine lumière, sans flash</span>'}
+      </div>
+      <div class="rangee">
+        <label class="btn sec petit fichier">Scanner le tissu<input id="cTis" type="file" accept="image/*" capture="environment" aria-label="Photographier le tissu"></label>
+        <label class="btn sec petit fichier">Choisir une image<input id="fTis" type="file" accept="image/*" aria-label="Choisir une image du tissu"></label>
+      </div>
+      ${S.tissu.couleurs.length ? `<div class="nuancier" aria-label="Couleurs relevées">${S.tissu.couleurs.map(c => `<b style="background:${c}"></b>`).join('')}<span class="note">${esc(S.tissu.couleurNom)}, ${S.tissu.motif === 'motif' ? 'à motif' : 'uni'}</span></div>` : ''}
+      <div class="choix" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px">
+        <label class="champ">Armure
+          <select data-tissu="type">
+            <option value="tisse" ${S.tissu.type === 'tisse' ? 'selected' : ''}>Chaîne et trame</option>
+            <option value="maille" ${S.tissu.type === 'maille' ? 'selected' : ''}>Maille</option>
+          </select></label>
+        <label class="champ">Matière
+          <select data-tissu="matiere">${Object.entries({ coton: 'Coton', wax: 'Wax', madras: 'Madras', lin: 'Lin', laine: 'Laine', viscose: 'Viscose', soie: 'Soie', polyester: 'Polyester', jean: 'Jean', jersey: 'Jersey', autre: 'Autre' }).map(([k, n]) => `<option value="${k}" ${S.tissu.matiere === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+        <label class="champ">Épaisseur
+          <select data-tissu="poids">${Object.entries({ leger: 'Léger', moyen: 'Moyen', lourd: 'Lourd' }).map(([k, n]) => `<option value="${k}" ${S.tissu.poids === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+        <label class="champ">Dessin
+          <select data-tissu="motif"><option value="uni" ${S.tissu.motif === 'uni' ? 'selected' : ''}>Uni</option><option value="motif" ${S.tissu.motif === 'motif' ? 'selected' : ''}>À motif</option></select></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="colonne" aria-label="Analyse">
+    ${caps.local ? '' : `<div class="rangee">
+      ${S.enCours
+        ? `<button class="btn" disabled>Analyse des photos en cours…</button><button class="btn sec" data-act="stop">Arrêter</button><span class="note">Cela prend généralement moins d’une minute.</span>`
+        : `<button class="btn" data-act="analyser" ${analyseDispo && (S.photoVetement || S.photoTissu) ? '' : 'disabled'}>Analyser les photos avec Claude</button>
+           <span class="note">${!analyseDispo ? 'L’analyse n’est pas disponible ici : choisissez le modèle à la main ci-dessous.' : S.photoVetement || S.photoTissu ? 'Seules les photos sont envoyées, jamais les mesures.' : 'Ajoutez au moins une photo, ou choisissez directement le modèle ci-dessous.'}</span>`}
+    </div>`}
+    ${S.analyse ? `<div class="bandeau">
+      ${S.analyse.description ? `<p><strong>Ce que Claude voit :</strong> ${esc(S.analyse.description)}</p>` : ''}
+      ${S.analyse.tissu && S.analyse.tissu.certitude ? `<p><strong>Tissu :</strong> ${esc(S.analyse.tissu.certitude)}</p>` : ''}
+      ${S.analyse.tissu && S.analyse.tissu.conseil ? `<p><strong>Conseil :</strong> ${esc(S.analyse.tissu.conseil)}</p>` : ''}
+    </div>` : ''}
+    ${S.analyse && (S.analyse.ecarts.length || S.analyse.autre) ? `<div class="bandeau or">
+      <p><strong>${S.analyse.autre ? 'Ce vêtement n’est pas encore au catalogue. Voici la base la plus proche.' : 'Le patron ne reproduit pas ces détails :'}</strong></p>
+      ${S.analyse.ecarts.length ? `<ul style="margin:0;padding-left:18px">${S.analyse.ecarts.map(e => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}
+      <p class="note">Ils seront à ajouter à la main sur le patron de base.</p>
+    </div>` : ''}
+  </section>
+
+  <section class="carte colonne" aria-label="Le vêtement">
+    <div class="rangee espace"><h3>Le vêtement retenu</h3><span class="note">À corriger librement, le patron se recalcule aussitôt.</span></div>
+    <div class="choix">
+      <fieldset><legend>Type</legend><div class="puces">
+        ${Object.entries(C.FAMILLES).map(([k, f]) => `<button type="button" class="puce" data-act="famille" data-val="${k}" aria-pressed="${S.config.famille === k}">${esc(f.nom)}</button>`).join('')}
+      </div></fieldset>
+      ${F.styles ? lignePuces('Forme', F.styles, 'style') : ''}
+      ${F.encolures ? lignePuces('Encolure', F.encolures, 'encolure') : ''}
+      ${F.manches ? lignePuces('Manches', F.manches, 'manche') : ''}
+      ${F.pans ? lignePuces('Nombre de pans', Object.fromEntries(F.listePans.map(n => [n, S.analyse && S.analyse.pans === n ? `${n} (vu sur la photo)` : String(n)])), 'pans') : ''}
+      ${F.pans ? lignePuces('Longueur au milieu devant', F.longueurs, 'longueur') + lignePuces('Longueur au milieu dos', F.longueurs, 'longueurDos') : F.longueurs ? lignePuces('Longueur', F.longueurs, 'longueur') : ''}
+      ${lignePuces('Laize du tissu', { 110: '110 cm', 140: '140 cm', 150: '150 cm' }, 'laize')}
+    </div>
+  </section>
+
+  ${pbMes.length ? `<div class="alerte">${pbMes.slice(0, 4).map(p => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
+  ${bl ? vueResultat(bl) : `<div class="alerte"><p>Le patron n’a pas pu être calculé avec ces mesures. Vérifiez le profil.</p></div>`}`;
+}
+
+function defMotif() {
+  const t = S.tissu;
+  if (t.texture) return `<defs><pattern id="tx" patternUnits="userSpaceOnUse" width="26" height="26"><image href="${t.texture}" width="26" height="26" preserveAspectRatio="xMidYMid slice"/></pattern></defs>`;
+  if (t.couleurs[0]) return `<defs><pattern id="tx" patternUnits="userSpaceOnUse" width="5" height="5"><rect width="5" height="5" fill="${t.couleurs[0]}"/></pattern></defs>`;
+  return '';
+}
+
+function vueResultat(bl) {
+  const conseil = S.analyse && S.analyse.conseil;
+  const ids = C.methodes(S.config.famille, S.config).slice().sort((a, b) => (conseil && b === conseil.id) - (conseil && a === conseil.id));
+  const def = defMotif();
+  const fill = def ? 'tx' : null;
+  return `
+  <section class="colonne" aria-label="Les possibilités">
+    <h2 class="titre-m">Les façons de le réaliser</h2>
+    <p class="note">Pour : ${esc(resumeConfig())}.</p>
+    <div class="methodes">
+      ${ids.map(id => {
+        const m = resumeMethode(id);
+        const actif = id === bl.methodeId;
+        return `<button type="button" class="methode" data-act="methode" data-val="${id}" aria-pressed="${actif}">
+          <h3>${esc(m.info.nom)}</h3>
+          ${niveau(m.info.niveau)}
+          ${conseil && conseil.id === id ? `<p class="note"><strong style="color:var(--magenta,#FD8013)">Conseillée pour ce modèle.</strong> ${esc(conseil.raison)}</p>` : ''}
+          <p class="note">${esc(m.info.principe)}</p>
+          <div class="chiffres"><span><b>${C.fmtDuree(m.dureeMin)} à ${C.fmtDuree(m.dureeMax)}</b></span><span><b>${virgule(m.metres)} m</b> de tissu</span><span>${m.pieces.length} pièces</span></div>
+        </button>`;
+      }).join('')}
+    </div>
+  </section>
+  ${bl.alertes.length ? `<div class="alerte">${bl.alertes.map(a => `<p>${esc(a)}</p>`).join('')}</div>` : ''}
+  <section class="apercu">
+    <div class="carte colonne">
+      <h3>${esc(bl.famille)}${S.tissu.texture ? ' dans votre tissu' : ''}</h3>
+      <div class="vues">
+        <figure>${C.svgVue(bl, 'devant', fill, def)}<figcaption>Devant</figcaption></figure>
+        <figure>${C.svgVue(bl, 'dos', fill && 'tx2', def ? def.replace(/id="tx"/, 'id="tx2"') : '')}<figcaption>Dos</figcaption></figure>
+      </div>
+      <p class="note">Aperçu construit avec les vraies pièces du patron. Pointillés : surpiqûres. Trait orange : fermeture.</p>
+    </div>
+    <div class="carte colonne">
+      <div class="rangee espace"><h3>${esc(bl.info.nom)}</h3>${niveau(bl.info.niveau)}</div>
+      <div class="chiffres" style="font-size:1.02rem">
+        <span>Durée estimée <b>${C.fmtDuree(bl.dureeMin)} à ${C.fmtDuree(bl.dureeMax)}</b></span>
+        <span>Tissu <b>${virgule(bl.metres)} m</b> en ${S.config.laize} cm</span>
+        ${bl.metresDbl ? `<span>Doublure <b>${virgule(bl.metresDbl)} m</b></span>` : ''}
+      </div>
+      <div class="colonne" style="gap:4px"><p class="cat" style="margin:0">Pièces à couper</p>
+        <ul style="margin:0;padding-left:18px">${bl.pieces.map(p => `<li>${esc(p.nom)} : ${esc(p.coupe)}${p.thermo ? ', à entoiler' : ''}</li>`).join('')}</ul>
+      </div>
+      <p class="note">Un patron calculé reste à valider sur le corps : pour une pièce ajustée ou un tissu précieux, cousez d’abord une toile d’essai dans un tissu bon marché.</p>
+      <div class="rangee">
+        <button class="btn" data-act="pdf">Télécharger le patron PDF</button>
+        <label class="champ" style="flex:1 1 180px">Nom du projet
+          <input id="nomProjet" type="text" value="${esc(S.nomProjet)}" placeholder="${esc(nomDefaut())}">
+        </label>
+        <button class="btn sec" data-act="sauverProjet">${S.projetId ? 'Mettre à jour le projet' : 'Enregistrer le projet'}</button>
+      </div>
+    </div>
+  </section>
+  <section aria-label="Détails du patron">
+    <div class="onglets" role="tablist">
+      ${[['patron', 'Patron'], ['points', 'Points et étapes'], ['fournitures', 'Fournitures'], ['coupe', 'Plan de coupe']].map(([k, n]) => `<button type="button" role="tab" class="onglet" data-act="onglet" data-val="${k}" aria-selected="${S.onglet === k}">${n}</button>`).join('')}
+    </div>
+    <div class="panneau">${({ patron: panneauPatron, points: panneauPoints, fournitures: panneauFournitures, coupe: panneauCoupe })[S.onglet](bl)}</div>
+  </section>`;
+}
+function resumeConfig() {
+  const c = S.config, F = C.FAMILLES[c.famille], l = [F.nom];
+  if (c.style && F.styles) l.push(F.styles[c.style].toLowerCase());
+  if (F.pans) l.push(`${c.pans} ${c.pans > 1 ? 'pans' : 'pan'}`);
+  if (F.longueurs && F.pans) l.push(c.longueur === c.longueurDos ? `longueur ${F.longueurs[c.longueur].toLowerCase()}` : `${F.longueurs[c.longueur].toLowerCase()} devant, ${F.longueurs[c.longueurDos].toLowerCase()} dos`);
+  else if (F.longueurs) l.push(F.longueurs[c.longueur].toLowerCase());
+  if (c.encolure && F.encolures) l.push(`encolure ${F.encolures[c.encolure].toLowerCase()}`);
+  if (c.manche && F.manches) l.push(`manches : ${F.manches[c.manche].toLowerCase()}`);
+  return l.join(', ');
+}
+const nomDefaut = () => {
+  const c = S.config, F = C.FAMILLES[c.famille];
+  return `${F.nom}${c.style && F.styles ? ' ' + F.styles[c.style].toLowerCase() : ''}, ${profil().nom}`;
+};
+function panneauPatron(bl) {
+  const { svg } = C.svgPatron(bl, { seulement: S.pieceSeule && bl.pieces.some(p => p.id === S.pieceSeule) ? S.pieceSeule : '' });
+  const nums = C.seamNumbers(bl);
+  return `
+    <div class="rangee espace">
+      <div class="rangee">
+        <label class="champ" style="grid-auto-flow:column;align-items:center;gap:8px">Afficher
+          <select id="pieceSeule"><option value="">Toutes les pièces</option>${bl.pieces.map(p => `<option value="${p.id}" ${S.pieceSeule === p.id ? 'selected' : ''}>${esc(p.nom)}</option>`).join('')}</select>
+        </label>
+        <button class="btn sec petit" data-act="zoom">${S.vueGrand ? 'Réduire' : 'Agrandir'}</button>
+      </div>
+      <span class="note">Quadrillage : 5 cm. Trait plein : coupe, marges comprises. Pointillés : piqûre. Orange : pinces et repères. Turquoise : droit-fil.</span>
+    </div>
+    <div class="scroll ${S.vueGrand ? 'grand' : ''}">${svg}</div>
+    <div class="colonne"><h3>Lecture des numéros</h3>${legendePoints(bl, nums)}</div>`;
+}
+function legendePoints(bl, nums) {
+  return `<ol class="legende-points">${nums.order.map((k, i) => {
+    const c = bl.coutures[k], p = bl.points[c.point], f = c.finition ? bl.points[c.finition] : null;
+    return `<li><span class="pastille">${i + 1}</span><div><b>${esc(C.SEAM_NOMS[k] || k)}</b> : ${esc(p.nom)}, <span class="reglage">${esc(p.reglage)}</span>${f ? `, puis ${esc(f.nom.toLowerCase())}` : ''}.<br><span class="note">${esc(c.note)}</span></div></li>`;
+  }).join('')}</ol>`;
+}
+function panneauPoints(bl) {
+  const nums = C.seamNumbers(bl);
+  return `
+    <div class="deux">
+      <div class="colonne">
+        <h3>Étapes de montage</h3>
+        <ol class="etapes">${bl.etapes.map(e => `<li><div>${esc(e.titre)}${e.point ? ` <small>${esc(bl.points[e.point].nom)}, ${esc(bl.points[e.point].reglage)}</small>` : ''}${e.detail ? `<small>${esc(e.detail)}</small>` : ''}</div><span class="min">${e.min ? C.fmtDuree(e.min) : ''}</span></li>`).join('')}</ol>
+        <p class="note">Les durées sont des ordres de grandeur, ajustés selon le tissu et votre rythme. Elles ne comptent ni le lavage du tissu ni une toile d’essai.</p>
+      </div>
+      <div class="colonne"><h3>Points par couture</h3>${legendePoints(bl, nums)}</div>
+    </div>`;
+}
+function panneauFournitures(bl) {
+  const cats = [...new Set(bl.fournitures.map(f => f.cat))];
+  const nb = bl.fournitures.filter(f => S.coches[f.id]).length;
+  return `
+    <p class="note">Cochez ce qu’il vous manque : la liste de mercerie se remplit à partir de vos coches.</p>
+    <div class="rangee">
+      <button class="btn sec petit" data-act="toutCocher">Tout cocher</button>
+      <button class="btn sec petit" data-act="toutDecocher">Tout décocher</button>
+    </div>
+    ${cats.map(cat => `<div class="colonne"><p class="cat">${esc(cat)}</p><div class="liste">
+      ${bl.fournitures.filter(f => f.cat === cat).map(f => `<label><input type="checkbox" data-coche="${f.id}" ${S.coches[f.id] ? 'checked' : ''}><span>${esc(f.nom)}${f.detail ? `<small>${esc(f.detail)}</small>` : ''}</span><span class="qte">${virgule(f.qte)} ${esc(f.unite)}</span></label>`).join('')}
+    </div></div>`).join('')}
+    <div class="rangee"><button class="btn" data-act="ajouterListe" ${nb ? '' : 'disabled'}>Ajouter ${nb || ''} ${nb > 1 ? 'articles' : 'article'} à ma liste de mercerie</button></div>`;
+}
+function panneauCoupe(bl) {
+  const pr = bl.pieces.filter(p => p.tissu === 'principal');
+  const pl = C.plan(pr, S.config.laize);
+  return `
+    <div class="deux">
+      <div class="scroll" style="padding:8px">${C.svgPlan(pl, S.config.laize)}</div>
+      <div class="colonne">
+        <h3>Métrage selon la laize</h3>
+        <table class="laizes"><tr><th>Laize</th><th>Tissu à prévoir</th></tr>
+          ${bl.metrageLaizes.map(l => `<tr><td>${l.laize} cm</td><td>${virgule(l.m)} m${l.ok ? '' : ', une pièce dépasse'}</td></tr>`).join('')}
+        </table>
+        <p class="note">Le tissu est plié en deux dans la longueur, endroit contre endroit. Les pièces à placer au pli touchent le trait bleu. Le plan compte 10 cm de marge pour égaliser la coupe${S.tissu.motif === 'motif' ? ' et le métrage ajoute 10 % pour raccorder le motif' : ''}.</p>
+      </div>
+    </div>`;
+}
+
+function vueProfils() {
+  const liste = S.profils;
+  if (!S.edition) S.edition = liste[0] ? clone(liste[0]) : nouveauProfil();
+  const E = S.edition;
+  const pb = C.verifierMesures(numeriser(E.mesures));
+  const groupes = [...new Set(C.MESURES.map(m => m.g))];
+  const existe = liste.some(p => p.id === E.id);
+  return `
+  <div class="colonne">
+    <h2 class="titre-m">Les profils de mesures</h2>
+    <p class="intro">Un profil par personne. ${caps.local ? 'Ces mesures restent sur cet appareil, rien n’est envoyé sur Internet.' : 'Ces mesures restent dans votre espace personnel : personne d’autre ne peut les lire, même si cette page est partagée.'}</p>
+  </div>
+  <section class="carte colonne" aria-label="Sauvegarde">
+    <h3>Sauvegarde</h3>
+    <p class="note">${caps.local ? 'Pour retrouver vos profils, projets et liste de mercerie sur un autre appareil, ou les garder à l’abri si le navigateur est vidé : enregistrez une sauvegarde, puis ouvrez-la sur l’autre appareil.' : 'Pour passer vos profils, projets et liste de mercerie vers l’application installée : enregistrez une sauvegarde, puis ouvrez-la dans l’application.'} Ouvrir une sauvegarde ajoute ses données à celles déjà présentes.</p>
+    <div class="rangee">
+      <button class="btn sec petit" data-act="exporter">Enregistrer une sauvegarde</button>
+      <label class="btn sec petit fichier">Ouvrir une sauvegarde<input id="fSauv" type="file" accept=".json,application/json" aria-label="Ouvrir une sauvegarde"></label>
+    </div>
+  </section>
+  ${S.erreurStock ? '<div class="alerte"><p>Vos données enregistrées n’ont pas pu être lues pour le moment. Rechargez la page avant de modifier un profil.</p></div>' : ''}
+  <div class="deux" style="grid-template-columns:minmax(0,1fr) minmax(0,3fr)">
+    <div class="colonne">
+      <div class="profils">
+        ${liste.map(p => `<button type="button" class="profil-btn" data-act="editer" data-val="${esc(p.id)}" aria-pressed="${p.id === E.id}">${esc(p.nom)}</button>`).join('')}
+        ${!liste.length ? '<p class="note">Aucun profil pour l’instant.</p>' : ''}
+      </div>
+      <button class="btn sec" data-act="nouveauProfil">Nouveau profil</button>
+    </div>
+    <form class="carte colonne" id="formProfil" novalidate>
+      <div class="rangee" style="align-items:end">
+        <label class="champ" style="flex:2 1 200px">Prénom ou nom du profil
+          <input id="pNom" type="text" value="${esc(E.nom)}" placeholder="Par exemple : Vanessa" required></label>
+        <label class="champ" style="flex:1 1 150px">Partir d’une taille
+          <select id="pTaille"><option value="">Choisir…</option>${C.TAILLES.map(t => `<option value="${t}">Taille ${t}</option>`).join('')}</select></label>
+      </div>
+      <p class="note">Les tailles donnent un point de départ indicatif. Remplacez ensuite par les vraies mesures, prises sans serrer, en sous-vêtements.</p>
+      ${groupes.map(g => `<h3>${esc(g)}</h3><div class="mesures">
+        ${C.MESURES.filter(m => m.g === g).map(m => `<label class="champ">${esc(m.nom)} (cm)
+          <input type="number" inputmode="decimal" step="any" data-mesure="${m.k}" id="m-${m.k}" value="${esc(E.mesures[m.k] ?? '')}">
+          <small>${esc(m.aide)}</small></label>`).join('')}
+      </div>`).join('')}
+      <div id="pbProfil">${pb.length ? `<div class="alerte">${pb.slice(0, 5).map(p => `<p>${esc(p)}</p>`).join('')}</div>` : ''}</div>
+      <div class="rangee">
+        <button class="btn" type="submit">Enregistrer le profil</button>
+        ${existe ? `<button class="btn sec" type="button" data-act="utiliser" data-val="${esc(E.id)}">Utiliser pour un patron</button>` : ''}
+        ${existe ? (S.confirmer === 'p' + E.id
+          ? `<span class="note">Supprimer ce profil ?</span><button class="btn danger" type="button" data-act="supprimerProfil" data-val="${esc(E.id)}">Oui, supprimer</button><button class="btn sec" type="button" data-act="annuler">Non</button>`
+          : `<button class="btn danger" type="button" data-act="confirmer" data-val="p${esc(E.id)}">Supprimer</button>`) : ''}
+      </div>
+    </form>
+  </div>`;
+}
+const clone = o => JSON.parse(JSON.stringify(o));
+const nouveauProfil = () => ({ id: uid(), nom: '', mesures: C.mesuresTaille(40) });
+
+function vueProjets() {
+  const l = [...S.projets].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  return `
+  <div class="colonne">
+    <h2 class="titre-m">Mes projets</h2>
+    <p class="intro">Retrouvez un vêtement tel que vous l’avez réglé. Si les mesures du profil ont changé, le patron se recalcule avec les nouvelles.</p>
+  </div>
+  ${l.length ? `<div class="cartes-projets">${l.map(p => {
+    const nomP = (S.profils.find(x => x.id === p.profilId) || {}).nom || 'Profil supprimé';
+    const fam = C.FAMILLES[p.config.famille];
+    const met = (C.INFO[p.config.famille] || {})[p.config.methode];
+    const vign = p.tissu && (p.tissu.vignette || p.tissu.vignetteModele);
+    return `<article class="projet">
+      ${vign ? `<img class="vign" src="${vign}" alt="">` : '<div class="vign"></div>'}
+      <div class="colonne" style="gap:4px">
+        <h3>${esc(p.nom)}</h3>
+        <p class="note">${esc(fam ? fam.nom : '')}${met ? ', ' + esc(met.nom.toLowerCase()) : ''}<br>Pour ${esc(nomP)}</p>
+        <div class="rangee">
+          <button class="btn petit" data-act="ouvrir" data-val="${esc(p.id)}">Ouvrir</button>
+          ${S.confirmer === 'x' + p.id
+            ? `<button class="btn danger petit" data-act="supprimerProjet" data-val="${esc(p.id)}">Confirmer</button><button class="btn sec petit" data-act="annuler">Annuler</button>`
+            : `<button class="btn sec petit" data-act="confirmer" data-val="x${esc(p.id)}">Supprimer</button>`}
+        </div>
+      </div>
+    </article>`;
+  }).join('')}</div>` : `<div class="vide"><p>Aucun projet enregistré. Choisissez un vêtement dans l’atelier, puis enregistrez-le.</p><a class="btn" href="#atelier" style="text-decoration:none">Aller à l’atelier</a></div>`}`;
+}
+
+function texteListe() {
+  return 'Liste de mercerie\n\n' + S.mercerie.map(i => `${i.pris ? '[x]' : '[ ]'} ${i.nom} : ${virgule(i.qte)} ${i.unite}${i.detail ? ' (' + i.detail + ')' : ''}`).join('\n') + '\n';
+}
+function vueMercerie() {
+  const reste = S.mercerie.filter(i => !i.pris).length;
+  return `
+  <div class="colonne">
+    <h2 class="titre-m">Ma liste de mercerie</h2>
+    <p class="intro">${S.mercerie.length ? `${reste} ${reste > 1 ? 'articles' : 'article'} à acheter. Les mêmes fournitures de plusieurs projets sont additionnées.` : 'Elle se remplit depuis l’onglet Fournitures d’un patron.'}</p>
+  </div>
+  ${S.mercerie.length ? `
+  <div class="liste">
+    ${S.mercerie.map(i => `<label><input type="checkbox" data-pris="${esc(i.id)}" ${i.pris ? 'checked' : ''}><span class="${i.pris ? 'pris' : ''}">${esc(i.nom)}<small>${esc([i.detail, i.projets && i.projets.join(', ')].filter(Boolean).join(' · '))}</small></span><span class="qte ${i.pris ? 'pris' : ''}">${virgule(i.qte)} ${esc(i.unite)}</span></label>`).join('')}
+  </div>
+  <div class="rangee">
+    <button class="btn" data-act="copierListe">Copier la liste</button>
+    ${caps.downloads || caps.local ? '<button class="btn sec" data-act="telechargerListe">Télécharger en texte</button>' : ''}
+    <button class="btn sec" data-act="retirerPris">Retirer les articles achetés</button>
+    ${S.confirmer === 'vider'
+      ? '<span class="note">Vider toute la liste ?</span><button class="btn danger" data-act="vider">Oui, vider</button><button class="btn sec" data-act="annuler">Non</button>'
+      : '<button class="btn danger" data-act="confirmer" data-val="vider">Vider la liste</button>'}
+  </div>
+  <textarea id="repliListe" hidden aria-label="Liste à copier" style="width:100%;height:180px"></textarea>` : `<div class="vide"><a class="btn" href="#atelier" style="text-decoration:none">Aller à l’atelier</a></div>`}`;
+}
+
+/* ---------- rendu ---------- */
+function rendreNav() {
+  const reste = S.mercerie.filter(i => !i.pris).length;
+  $('#nav').innerHTML = [['atelier', 'Atelier'], ['profils', 'Profils'], ['projets', 'Projets'], ['mercerie', 'Mercerie']].map(([k, n]) =>
+    `<a href="#${k}" ${S.vue === k ? 'aria-current="page"' : ''}>${n}${k === 'mercerie' && reste ? `<span class="compte">${reste}</span>` : ''}</a>`).join('');
+}
+function rendre() {
+  rendreNav();
+  const y = window.scrollY;
+  const focus = document.activeElement && document.activeElement.id;
+  $('#app').innerHTML = ({ atelier: vueAtelier, profils: vueProfils, projets: vueProjets, mercerie: vueMercerie })[S.vue]();
+  if (focus && document.getElementById(focus)) document.getElementById(focus).focus();
+  window.scrollTo(0, y);
+}
+function allerVue() {
+  if (location.hash.slice(1) !== 'profils') { fermerGuide(); guide.cle = null; }
+  const h = location.hash.replace('#', '');
+  S.vue = ['atelier', 'profils', 'projets', 'mercerie'].includes(h) ? h : 'atelier';
+  S.confirmer = null;
+  rendre();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', allerVue);
+
+/* ---------- actions ---------- */
+async function telecharger(filename, data, ok) {
+  if (caps.downloads) {
+    try { await caps.downloads.save({ filename, data }); if (ok) toast(ok); }
+    catch (e) { if (e.code !== 'declined') toast('Le fichier n’a pas pu être préparé. Réessayez.'); }
+    return;
+  }
+  if (caps.local) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([data], { type: filename.endsWith('.pdf') ? 'application/pdf' : filename.endsWith('.json') ? 'application/json' : 'text/plain' })); a.download = filename; a.click();
+    if (ok) toast(ok);
+    return;
+  }
+  toast('Le téléchargement n’est pas disponible dans cette vue.');
+}
+/* Une sauvegarde est un fichier venu de l'extérieur : seules les valeurs connues sont reprises. */
+const texte = (v, max = 200) => String(v == null ? '' : v).slice(0, max);
+function configPropre(c) {
+  const F = C.FAMILLES[c.famille], d = C.defaultConfig(c.famille), out = { ...d };
+  [['style', F.styles], ['encolure', F.encolures], ['manche', F.manches], ['longueur', F.longueurs], ['longueurDos', F.pans && F.longueurs]].forEach(([k, l]) => { if (l && Object.keys(l).includes(c[k])) out[k] = c[k]; });
+  if (F.pans && !Object.keys(c).includes('longueurDos')) out.longueurDos = out.longueur;
+  if (F.pans && F.listePans.includes(+c.pans)) out.pans = +c.pans;
+  if ([110, 140, 150].includes(+c.laize)) out.laize = +c.laize;
+  if (C.methodes(c.famille, out).includes(c.methode)) out.methode = c.methode;
+  return out;
+}
+function tissuPropre(t) {
+  const out = {};
+  if (['tisse', 'maille'].includes(t.type)) out.type = t.type;
+  if (Object.keys(C.NOMS_MATIERE).includes(t.matiere)) out.matiere = t.matiere;
+  if (['leger', 'moyen', 'lourd'].includes(t.poids)) out.poids = t.poids;
+  if (['uni', 'motif'].includes(t.motif)) out.motif = t.motif;
+  out.transparent = t.transparent === true;
+  out.couleurs = Array.isArray(t.couleurs) ? t.couleurs.filter(c => /^#[0-9a-f]{6}$/i.test(c)) : [];
+  if (t.couleurNom) out.couleurNom = texte(t.couleurNom, 40);
+  if (/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(t.vignette || '')) out.vignette = t.vignette;
+  return out;
+}
+function lireSauvegarde(d) {
+  if (!d || d.app !== 'assistant-couture') throw new Error('format');
+  const tab = x => Array.isArray(x) ? x.filter(i => i && typeof i === 'object' && i.id) : [];
+  return {
+    profils: tab(d.profils).filter(p => p.mesures && typeof p.mesures === 'object').map(p => {
+      const m = {}; C.MESURES.forEach(q => { m[q.k] = +p.mesures[q.k]; });
+      return { id: texte(p.id, 60), nom: texte(p.nom, 80) || 'Profil', mesures: m };
+    }),
+    projets: tab(d.projets).filter(p => p.config && C.FAMILLES[p.config.famille]).map(p => ({
+      id: texte(p.id, 60), nom: texte(p.nom, 120) || 'Projet', date: texte(p.date, 40), profilId: texte(p.profilId, 60), config: configPropre(p.config), tissu: tissuPropre(p.tissu && typeof p.tissu === 'object' ? p.tissu : {}),
+    })),
+    mercerie: tab(d.mercerie).map(i => ({
+      id: texte(i.id, 60), nom: texte(i.nom, 160), qte: +i.qte || 0, unite: texte(i.unite, 20), detail: texte(i.detail, 200), projets: Array.isArray(i.projets) ? i.projets.map(x => texte(x, 120)) : [], pris: i.pris === true,
+    })),
+  };
+}
+async function ouvrirSauvegarde(file) {
+  if (!file) return;
+  try {
+    if (file.size > 20 * 1024 * 1024) throw new Error('taille');
+    const lu = lireSauvegarde(JSON.parse(await file.text()));
+    const n = lu.profils.length + lu.projets.length + lu.mercerie.length;
+    ['profils', 'projets', 'mercerie'].forEach(k => {
+      if (!lu[k].length) return;
+      const ids = new Set(lu[k].map(i => i.id));
+      S[k] = [...S[k].filter(i => !ids.has(i.id)), ...lu[k]];
+      sauver(k);
+    });
+    if (S.profils.length && S.profilId === 'exemple') S.profilId = S.profils[0].id;
+    S.edition = null;
+    toast(n ? `Sauvegarde ouverte : ${lu.profils.length} profils, ${lu.projets.length} projets, ${lu.mercerie.length} articles.` : 'Cette sauvegarde est vide.');
+    rendre();
+  } catch { toast('Ce fichier n’est pas une sauvegarde de l’Atelier KréaNess.'); }
+}
+const ACTIONS = {
+  fermerGuide() { fermerGuide(); const k = guide.cle; guide.cle = null; const c = k && $('#m-' + k); if (c) c.blur(); },
+  exporter() {
+    const d = { app: 'assistant-couture', version: 1, date: new Date().toISOString(), profils: S.profils, projets: S.projets, mercerie: S.mercerie };
+    telecharger(`Sauvegarde_couture_${d.date.slice(0, 10)}.json`, JSON.stringify(d), 'Sauvegarde enregistrée.');
+  },
+  cfg(v, el) {
+    const cle = el.dataset.cle;
+    S.config[cle] = cle === 'laize' || cle === 'pans' ? +v : v;
+    S.config.methode = C.methodes(S.config.famille, S.config).includes(S.config.methode) ? S.config.methode : undefined;
+    rendre();
+  },
+  famille(v) {
+    const laize = S.config.laize;
+    S.config = { ...C.defaultConfig(v), laize };
+    S.tissu.type = v === 'teeshirt' ? 'maille' : (S.tissu.type === 'maille' && !S.photoTissu ? 'tisse' : S.tissu.type);
+    S.pieceSeule = '';
+    rendre();
+  },
+  methode(v) { S.config.methode = v; S.pieceSeule = ''; rendre(); },
+  onglet(v) { S.onglet = v; rendre(); },
+  zoom() { S.vueGrand = !S.vueGrand; rendre(); },
+  analyser: lancerAnalyse,
+  stop() { if (S.enCours) S.enCours.abort(); },
+  async pdf() {
+    if (!window.jspdf) { toast('Le module PDF n’a pas pu se charger. Vérifiez la connexion et rechargez la page.'); return; }
+    const bl = calcul();
+    const nom = (S.nomProjet.trim() || nomDefaut());
+    const doc = C.genererPDF(window.jspdf.jsPDF, bl, { titre: nom, profil: profil().nom });
+    const propre = nom.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w-]+/g, '_').slice(0, 60);
+    await telecharger(`Patron_${propre}.pdf`, doc.output('arraybuffer'), 'Patron téléchargé. Imprimez-le à 100 %, puis vérifiez le carré de 5 cm.');
+  },
+  sauverProjet() {
+    const nom = S.nomProjet.trim() || nomDefaut();
+    const { texture, ...tissu } = S.tissu;
+    const fiche = { id: S.projetId || uid(), nom, date: new Date().toISOString(), profilId: profil().id, config: { ...S.config, methode: build ? build.methodeId : S.config.methode }, tissu };
+    const i = S.projets.findIndex(p => p.id === fiche.id);
+    if (i >= 0) S.projets[i] = fiche; else S.projets.push(fiche);
+    S.projetId = fiche.id;
+    sauver('projets');
+    toast(`Projet « ${nom} » enregistré.`);
+    rendre();
+  },
+  ouvrir(v) {
+    const p = S.projets.find(x => x.id === v);
+    if (!p) return;
+    /* un projet ancien n'a ni pans ni longueur dos : on reprend les valeurs qui donnent le même patron */
+    S.config = { ...C.defaultConfig(p.config.famille), longueurDos: p.config.longueur, ...p.config };
+    S.tissu = { ...S.tissu, ...p.tissu, texture: p.tissu.vignette || null };
+    S.photoTissu = null; S.photoVetement = null; S.analyse = null;
+    if (S.profils.some(x => x.id === p.profilId)) S.profilId = p.profilId;
+    else toast('Le profil de ce projet a été supprimé. Le patron utilise un autre profil.');
+    S.projetId = p.id; S.nomProjet = p.nom;
+    location.hash = 'atelier';
+  },
+  supprimerProjet(v) { S.projets = S.projets.filter(p => p.id !== v); if (S.projetId === v) S.projetId = null; S.confirmer = null; sauver('projets'); toast('Projet supprimé.'); rendre(); },
+  confirmer(v) { S.confirmer = v; rendre(); },
+  annuler() { S.confirmer = null; rendre(); },
+  toutCocher() { build.fournitures.forEach(f => S.coches[f.id] = true); rendre(); },
+  toutDecocher() { S.coches = {}; rendre(); },
+  ajouterListe() {
+    const nomProj = S.nomProjet.trim() || nomDefaut();
+    let n = 0;
+    build.fournitures.filter(f => S.coches[f.id]).forEach(f => {
+      const ex = S.mercerie.find(i => !i.pris && i.nom === f.nom && i.unite === f.unite && (i.detail || '') === (f.detail || ''));
+      if (ex) {
+        ex.qte = C.round(ex.qte + f.qte, 2);
+        if (!ex.projets.includes(nomProj)) ex.projets.push(nomProj);
+      } else S.mercerie.push({ id: uid(), nom: f.nom, qte: f.qte, unite: f.unite, detail: f.detail, projets: [nomProj], pris: false });
+      n++;
+    });
+    S.coches = {};
+    sauver('mercerie');
+    toast(`${n} ${n > 1 ? 'articles ajoutés' : 'article ajouté'} à votre liste de mercerie.`);
+    rendre();
+  },
+  async copierListe() {
+    try { await navigator.clipboard.writeText(texteListe()); toast('Liste copiée.'); }
+    catch {
+      const t = $('#repliListe'); t.hidden = false; t.value = texteListe(); t.focus(); t.select();
+      toast('Copie automatique refusée : le texte est sélectionné, copiez-le avec Ctrl+C.');
+    }
+  },
+  telechargerListe() { telecharger('Liste_mercerie.txt', texteListe(), 'Liste téléchargée.'); },
+  retirerPris() { S.mercerie = S.mercerie.filter(i => !i.pris); sauver('mercerie'); rendre(); },
+  vider() { S.mercerie = []; S.confirmer = null; sauver('mercerie'); rendre(); },
+  editer(v) { const p = S.profils.find(x => x.id === v); if (p) { S.edition = clone(p); S.confirmer = null; rendre(); } },
+  nouveauProfil() { S.edition = nouveauProfil(); S.confirmer = null; rendre(); const n = $('#pNom'); if (n) n.focus(); },
+  utiliser(v) { S.profilId = v; S.projetId = null; location.hash = 'atelier'; },
+  supprimerProfil(v) {
+    S.profils = S.profils.filter(p => p.id !== v);
+    if (S.profilId === v) S.profilId = S.profils[0] ? S.profils[0].id : 'exemple';
+    S.edition = null; S.confirmer = null; sauver('profils'); toast('Profil supprimé.'); rendre();
+  },
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  e.preventDefault();
+  const fn = ACTIONS[el.dataset.act];
+  if (fn) fn(el.dataset.val, el);
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'fVet' || t.id === 'cVet') prendrePhoto(t.files[0], 'vetement');
+  else if (t.id === 'fTis' || t.id === 'cTis') prendrePhoto(t.files[0], 'tissu');
+  else if (t.id === 'fSauv') { ouvrirSauvegarde(t.files[0]); t.value = ''; }
+  else if (t.id === 'choixProfil') { S.profilId = t.value; rendre(); }
+  else if (t.id === 'rythme') { S.reglages.rythme = t.value; sauver('reglages'); rendre(); }
+  else if (t.id === 'pieceSeule') { S.pieceSeule = t.value; rendre(); }
+  else if (t.dataset.tissu) { S.tissu[t.dataset.tissu] = t.value; if (t.dataset.tissu === 'matiere' && (t.value === 'wax' || t.value === 'madras')) S.tissu = { ...S.tissu, type: 'tisse', motif: 'motif', poids: t.value === 'wax' ? 'moyen' : 'leger' }; if (t.dataset.tissu === 'type' && t.value === 'maille' && S.config.famille === 'haut') { const l = S.config.laize; const prev = S.config; S.config = { ...C.defaultConfig('teeshirt'), laize: l, manche: prev.manche, longueur: prev.longueur, encolure: prev.encolure === 'bateau' ? 'ronde' : prev.encolure }; } rendre(); }
+  else if (t.dataset.coche) { S.coches[t.dataset.coche] = t.checked; rendre(); }
+  else if (t.dataset.pris) { const i = S.mercerie.find(x => x.id === t.dataset.pris); if (i) { i.pris = t.checked; sauver('mercerie'); rendre(); } }
+  else if (t.id === 'pTaille' && t.value) {
+    S.edition.mesures = C.mesuresTaille(+t.value);
+    S.edition.nom = $('#pNom').value;
+    rendre();
+  }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'nomProjet') S.nomProjet = t.value;
+  if (t.id === 'pNom' && S.edition) S.edition.nom = t.value;
+  if (t.dataset && t.dataset.mesure && S.edition) {
+    S.edition.mesures[t.dataset.mesure] = t.value;
+    if (guide.cle === t.dataset.mesure) montrerGuide(guide.cle);
+    const pb = C.verifierMesures(numeriser(S.edition.mesures));
+    $('#pbProfil').innerHTML = pb.length ? `<div class="alerte">${pb.slice(0, 5).map(p => `<p>${esc(p)}</p>`).join('')}</div>` : '';
+  }
+});
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'formProfil') return;
+  e.preventDefault();
+  const E = S.edition;
+  E.nom = $('#pNom').value.trim();
+  if (!E.nom) { toast('Donnez un nom à ce profil.'); return; }
+  const pb = C.verifierMesures(numeriser(E.mesures));
+  const manque = pb.find(p => /manquant/.test(p));
+  if (manque) { toast(manque); return; }
+  const m = {}; C.MESURES.forEach(d => m[d.k] = +E.mesures[d.k]);
+  const fiche = { id: E.id, nom: E.nom, mesures: m };
+  const i = S.profils.findIndex(p => p.id === fiche.id);
+  if (i >= 0) S.profils[i] = fiche; else S.profils.push(fiche);
+  S.edition = clone(fiche);
+  S.profilId = fiche.id;
+  sauver('profils');
+  toast(`Profil « ${fiche.nom} » enregistré.`);
+  rendre();
+});
+['dragover', 'dragleave', 'drop'].forEach(ev => document.addEventListener(ev, e => {
+  const z = e.target.closest && e.target.closest('[data-drop]');
+  if (!z) return;
+  e.preventDefault();
+  z.classList.toggle('survol', ev === 'dragover');
+  if (ev === 'drop' && e.dataTransfer.files[0]) prendrePhoto(e.dataTransfer.files[0], z.dataset.drop);
+}));
+
+/* ---------- guide de prise de mesure ---------- */
+/* Silhouette de face (ou de dos), environ 2,5 unités par centimètre. La mesure est tracée en magenta. */
+const SILHOUETTE = (() => {
+  const d = [[109,58],[109,77],[124,81],[140,88],[147,104],[150,140],[152,180],[153,212],[156,226],[153,240],[147,236],[147,212],[145,182],[141,146],[137,120],[133,112],
+    [134,130],[131,148],[125,168],[130,186],[136,205],[136,222],[129,262],[124,308],[125,340],[115,396],[122,406],[118,412],[104,412],[106,396],[108,342],[106,310],[104,262],[102,236],[100,228]];
+  const g = d.map(q => [200 - q[0], q[1]]).reverse();
+  return 'M' + [...d, ...g].map(q => q.join(' ')).join('L') + 'Z';
+})();
+const TRAITS = {
+  tete: '<ellipse cx="100" cy="30" rx="21" ry="5"/>',
+  encolure: '<ellipse cx="100" cy="77" rx="10" ry="3.2"/>',
+  buste: '<ellipse cx="100" cy="130" rx="36" ry="5.5"/>',
+  taille: '<ellipse cx="100" cy="168" rx="27" ry="4.5"/>',
+  hanches: '<ellipse cx="100" cy="207" rx="38" ry="5.5"/>',
+  bras: '<ellipse cx="143" cy="120" rx="9" ry="3.2" transform="rotate(-8 143 120)"/>',
+  poignet: '<ellipse cx="150" cy="212" rx="5.5" ry="2.6"/>',
+  epaule: '<path d="M109 79L140 88"/><circle cx="109" cy="79" r="2.4"/><circle cx="140" cy="88" r="2.4"/>',
+  carrure: '<path d="M70 110H130"/><circle cx="70" cy="110" r="2.4"/><circle cx="130" cy="110" r="2.4"/>',
+  longDos: '<path d="M100 74V168"/><circle cx="100" cy="74" r="2.4"/><circle cx="100" cy="168" r="2.4"/>',
+  longDevant: '<path d="M108 79L119 128L116 168"/><circle cx="108" cy="79" r="2.4"/><circle cx="116" cy="168" r="2.4"/>',
+  hautPoitrine: '<path d="M108 79L119 128"/><circle cx="108" cy="79" r="2.4"/><circle cx="119" cy="128" r="2.4"/>',
+  ecart: '<path d="M81 128H119"/><circle cx="81" cy="128" r="2.4"/><circle cx="119" cy="128" r="2.4"/>',
+  longBras: '<path d="M141 86L153 104L157 150L159 212"/><circle cx="141" cy="86" r="2.4"/><circle cx="159" cy="212" r="2.4"/>',
+  hautHanche: '<path d="M168 168V207M162 168H174M162 207H174"/>',
+  tailleGenou: '<path d="M178 168V310M172 168H184M172 310H184"/>',
+  tailleSol: '<path d="M188 168V412M182 168H194M182 412H194"/>',
+  entrejambe: '<path d="M100 230V412"/><circle cx="100" cy="230" r="2.4"/><circle cx="100" cy="412" r="2.4"/>',
+};
+const REPERES = {
+  hautHanche: [168, 207], tailleGenou: [168, 310], tailleSol: [168, 412],
+};
+function dessinMesure(k) {
+  const style = 'fill="none" stroke="#FD8013" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
+  if (k === 'montant') {
+    /* assise de profil, sur une chaise dure */
+    return `<svg viewBox="0 0 240 420" role="img" aria-label="Personne assise de profil, mesure de la taille à l’assise">
+      <path d="M70 264H160M74 264V412M156 264V412M68 264V176" fill="none" stroke="#7E9CC4" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="106" cy="56" r="21" fill="#D8F2FA" stroke="#1E3A8E" stroke-width="1.4"/>
+      <path d="M98 76L86 102L82 140L86 170L80 214L84 262L190 262L186 274L180 404L178 412L214 412L210 402L198 290L200 240L130 236L122 206L120 170L126 132L118 102L112 76Z" fill="#D8F2FA" stroke="#1E3A8E" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M46 170H86M46 262H70" stroke="#7E9CC4" stroke-dasharray="3 3"/>
+      <g ${style}><path d="M50 170V262M44 170H56M44 262H56"/></g>
+    </svg>`;
+  }
+  const dos = k === 'carrure' || k === 'longDos';
+  const r = REPERES[k];
+  const guides = r ? r.map(y => `<path d="M100 ${y}H${k === 'tailleSol' ? 194 : k === 'tailleGenou' ? 184 : 174}" stroke="#7E9CC4" stroke-dasharray="3 3"/>`).join('') : '';
+  return `<svg viewBox="0 0 200 420" role="img" aria-label="Silhouette ${dos ? 'de dos' : 'de face'}, ${esc(C.MESURES.find(m => m.k === k).nom.toLowerCase())} en orange">
+    ${k === 'tailleSol' || k === 'entrejambe' ? '<path d="M30 413H190" stroke="#7E9CC4" stroke-width="2"/>' : ''}
+    <ellipse cx="100" cy="34" rx="18" ry="25" fill="#D8F2FA" stroke="#1E3A8E" stroke-width="1.4"/>
+    <path d="${SILHOUETTE}" fill="#D8F2FA" stroke="#1E3A8E" stroke-width="1.4" stroke-linejoin="round"/>
+    ${dos ? '<path d="M100 74V200" stroke="#7E9CC4" stroke-dasharray="2 3"/><circle cx="100" cy="74" r="1.6" fill="#1E3A8E"/>' : '<circle cx="81" cy="128" r="1.4" fill="#1E3A8E"/><circle cx="119" cy="128" r="1.4" fill="#1E3A8E"/><path d="M90 168H110" stroke="#7E9CC4" stroke-dasharray="2 2"/>'}
+    ${guides}
+    <g ${style}>${TRAITS[k] || ''}</g>
+  </svg>`;
+}
+const guide = { cle: null };
+function montrerGuide(k) {
+  const el = $('#guide'), m = C.MESURES.find(x => x.k === k);
+  if (!el || !m) return;
+  const v = S.edition && S.edition.mesures[k];
+  const dos = k === 'carrure' || k === 'longDos';
+  if (guide.cle !== k) {
+    el.innerHTML = `
+      <div class="entete"><div><p class="cat">${esc(m.g)}</p><h3>${esc(m.nom)}</h3></div>
+        <button type="button" class="fermer" data-act="fermerGuide" aria-label="Fermer le guide">×</button></div>
+      <figure>${dessinMesure(k)}<figcaption>${k === 'montant' ? 'Assise, de profil' : dos ? 'Vue de dos' : 'Vue de face'}</figcaption></figure>
+      <p style="margin:0">${esc(m.aide)}</p>
+      <p class="valeur" style="margin:0"></p>`;
+    guide.cle = k;
+  }
+  el.querySelector('.valeur').innerHTML = v !== undefined && v !== '' ? `Valeur saisie : <b>${esc(String(v).replace('.', ','))} cm</b>` : 'Mètre ruban à plat, sans serrer.';
+  const deja = el.classList.contains('ouvert');
+  el.classList.add('ouvert'); el.setAttribute('aria-hidden', 'false');
+  /* sur téléphone, le bandeau couvre le haut de l'écran : on fait remonter le champ en dessous */
+  if (!deja && window.matchMedia('(max-width: 700px)').matches) {
+    const champ = $('#m-' + k);
+    requestAnimationFrame(() => {
+      const bas = el.getBoundingClientRect().bottom, r = champ && champ.getBoundingClientRect();
+      if (r && r.top < bas + 12) window.scrollBy({ top: r.top - bas - 40 });
+    });
+  }
+}
+function fermerGuide() {
+  const el = $('#guide');
+  if (!el) return;
+  el.classList.remove('ouvert'); el.setAttribute('aria-hidden', 'true');
+}
+document.addEventListener('focusin', e => {
+  const k = e.target.dataset && e.target.dataset.mesure;
+  if (k) montrerGuide(k);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerGuide(); });
+
+/* ---------- démarrage ---------- */
+allerVue();
+(async () => {
+  if (window.claude) {
+    const [db, user, sample, downloads] = await Promise.all(['db', 'user', 'sample', 'downloads'].map(useCap));
+    caps.db = db; caps.sample = sample; caps.downloads = downloads;
+    if (user && user.id) { try { caps.uid = await user.id(); } catch { caps.uid = null; } }
+    if (sample) {
+      const lim = await sample.limits().catch(() => null);
+      caps.images = !!(lim && lim.images);
+      if (!caps.images) caps.sample = null;
+    }
+  }
+  await charger();
+})();
+</script>
+<script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script></body></html>
